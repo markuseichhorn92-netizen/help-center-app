@@ -1,4 +1,4 @@
-// Magicline-Chatbot (Widget von Magicline, Studio Fit-Inn Trier). Ersetzt jexitychat.
+// Chat-Einstellungen. Die Magicline-Konstanten bleiben nur für den Test; eingebaut ist seit A-0394 der Lena-Website-Chat.
 export const MAGICLINE_CHAT_SRC =
   "https://fit-inn-trier.web.magicline.com/chatbot/widget/widget.js?uuid=a48084fc-8418-4bb1-b987-4bf4d852398f&studioId=1210005460&studioName=Fit-Inn%20Trier";
 export const MAGICLINE_CHAT_SCRIPT_ID = "ml-member-chatbot-widget-script";
@@ -9,18 +9,13 @@ export function showsChatWidget(pathname: string | null | undefined): boolean {
   return !(pathname === "/admin" || (pathname ?? "").startsWith("/admin/"));
 }
 
-// Das Widget liegt in einem Iframe; die Blase wird per Klick geöffnet (Skript ist groß, daher Wiederholungen).
+// A-0394: Öffnet den Lena-Website-Chat (Skript lädt per next/script, daher Wiederholungen bis window.LenaChat da ist).
 export function openMagicline(maxTries = 60, delayMs = 150): () => void {
-  (window as unknown as { fiChatOpen?: () => void }).fiChatOpen?.();
   let tries = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const go = () => {
-    try {
-      const f = document.getElementById(MAGICLINE_CHAT_IFRAME_ID) as HTMLIFrameElement | null;
-      const d = f && (f.contentDocument || f.contentWindow?.document);
-      const b = d && (d.querySelector('[data-role="chatbot-bubble"]') || d.querySelector('[data-role="chatbot-cta"] [role="button"]'));
-      if (b) { (b as HTMLElement).click(); return; }
-    } catch { /* Iframe noch nicht bereit */ }
+    const lena = (window as unknown as { LenaChat?: { oeffnen: () => void } }).LenaChat;
+    if (lena) { lena.oeffnen(); return; }
     if (++tries < maxTries) timer = setTimeout(go, delayMs);
   };
   go();
