@@ -132,6 +132,11 @@ html:has([data-theme="c"]) { background: #f4fafb; }
 .lc-way.is-main small { color: rgba(255, 255, 255, .8); }
 .lc-way.is-main:hover { background: var(--petrol-d); }
 .lc-way.is-main .lc-ic { background: #fff; color: var(--petrol); box-shadow: none; }
+.lc-way.is-wa { background: #0F7A40; color: #fff; }
+.lc-way.is-wa small { color: rgba(255, 255, 255, .9); }
+.lc-way.is-wa:hover { background: #0B6234; }
+.lc-way.is-wa .lc-ic { background: #fff; color: #0F7A40; box-shadow: none; }
+.lc-way:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .lc-mail { display: flex; gap: 8px; align-items: center; margin: 16px 0 0; font-size: 14px; color: var(--grey); }
 .lc-mail a { color: var(--vio); font-weight: 700; }
 

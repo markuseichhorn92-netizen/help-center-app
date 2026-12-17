@@ -24,6 +24,7 @@ export async function GET() {
   lines.push(
     '', '## Kontakt', '',
     `- Telefon: 0651 308524`,
+    `- WhatsApp (Lena, KI – bei Bedarf übernimmt das Team): +1 775 618 4723 – https://wa.me/17756184723`,
     `- E-Mail: ${STUDIO.email}`,
     `- KI-Assistentin „Lena“: ${SITE}/chat`,
     '',

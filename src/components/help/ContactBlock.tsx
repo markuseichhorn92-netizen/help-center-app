@@ -1,8 +1,10 @@
 import Link from 'next/link';
-import { PhoneIcon, SparkIcon, MailIcon } from './icons';
+import { PhoneIcon, SparkIcon, MailIcon, WhatsAppIcon } from './icons';
 
 export const PHONE_DISPLAY = '0651 308524';
 export const PHONE_HREF = 'tel:+49651308524';
+export const WA_DISPLAY = '+1 775 618 4723';
+export const WA_HREF = 'https://wa.me/17756184723?text=Hallo%20Fit-Inn';
 
 // Kontakt-Fallback: KI-Assistent → Telefon → E-Mail.
 export default function ContactBlock({ title = 'Nichts gefunden?', hint, idSuffix = 'main' }: {
@@ -21,6 +23,10 @@ export default function ContactBlock({ title = 'Nichts gefunden?', hint, idSuffi
         <a href={PHONE_HREF} className="lc-way">
           <span className="lc-ic"><PhoneIcon /></span>
           <span>Anrufen · {PHONE_DISPLAY}<small>Telefon</small></span>
+        </a>
+        <a href={WA_HREF} target="_blank" rel="noopener" className="lc-way is-wa" aria-label={`Per WhatsApp schreiben: ${WA_DISPLAY}`}>
+          <span className="lc-ic"><WhatsAppIcon /></span>
+          <span>Schreib Lena auf WhatsApp<small>{WA_DISPLAY} · Antwort von Lena (KI) – bei Bedarf übernimmt das Team</small></span>
         </a>
       </div>
       <p className="lc-mail">
