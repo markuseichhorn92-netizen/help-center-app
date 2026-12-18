@@ -18,7 +18,7 @@ export default function Footer() {
             <a href={PHONE_HREF}>Telefon {PHONE_DISPLAY}</a>
             <a href={WA_HREF} target="_blank" rel="noopener" aria-label={`Per WhatsApp schreiben: ${WA_DISPLAY}`}>WhatsApp {WA_DISPLAY}</a>
             <a href="mailto:info@fit-inn-trier.de">info@fit-inn-trier.de</a>
-            <Link href="/portal">Meine Anfragen</Link>
+            <Link href="/portal" data-fi-event="Hilfe-Portal">Meine Anfragen</Link>
           </nav>
           <nav aria-label="Rechtliches">
             <h2>Fit-Inn</h2>

@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { mess } from "@/lib/mess";
 
 export default function NewTicketPage() {
   const router = useRouter();
@@ -130,6 +131,9 @@ export default function NewTicketPage() {
       if (!res.ok) {
         throw new Error(data.error || "Fehler beim Erstellen des Tickets");
       }
+
+      // Besucher-Messung (A-0451): nur der Erfolg, keine Inhalte.
+      mess('Ticket erstellt');
 
       // Redirect to the new ticket
       router.push(`/portal/ticket/${data.ticketId}`);

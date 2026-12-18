@@ -3,12 +3,18 @@
 import { useEffect } from 'react';
 import {  useReducedMotion, useScroll, useSpring } from 'motion/react';
 import * as m from 'motion/react-m';
+import { mess } from '@/lib/mess';
 
 // Lesefortschritt (dünne Linie oben) + anonymer Aufruf-Zähler (max. 1×/30 Min je Artikel).
-export default function ArticleEffects({ articleId }: { articleId: string }) {
+export default function ArticleEffects({ articleId, slug }: { articleId: string; slug?: string }) {
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, restDelta: 0.001 });
+
+  // Besucher-Messung (A-0451): jeder Artikelaufruf.
+  useEffect(() => {
+    if (slug) mess('Hilfe-Artikel', { artikel: slug });
+  }, [slug]);
 
   useEffect(() => {
     const key = `viewed_${articleId}`;

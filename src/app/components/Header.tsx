@@ -16,9 +16,9 @@ export default async function Header() {
           </Link>
           <div className="flex-1" />
           <OpenPill data={opening} />
-          <Link href="/portal" className="lc-pill lc-hide-m">Meine Anfragen</Link>
+          <Link href="/portal" data-fi-event="Hilfe-Portal" className="lc-pill lc-hide-m">Meine Anfragen</Link>
           <a href="https://fit-inn-trier.de" className="lc-pill lc-hide-m">Zur Website</a>
-          <Link href="/portal" className="lc-pill lc-only-m">Meine Anfragen</Link>
+          <Link href="/portal" data-fi-event="Hilfe-Portal" className="lc-pill lc-only-m">Meine Anfragen</Link>
         </div>
         <OpenPill data={opening} compact />
       </header>

@@ -48,7 +48,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <article className="lc-wrap lc-narrow pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(jsonLd) }} />
-      <ArticleEffects articleId={id} />
+      <ArticleEffects articleId={id} slug={article.slug} />
       <div className="lc-pagehead">
         <Link href={cat ? `/kategorie/${cat.slug}` : '/'} className="lc-back"><BackIcon /> {cat ? cat.name : 'Zurück'}</Link>
 
@@ -95,7 +95,7 @@ export default async function ArticlePage({ params }: Props) {
       )}
 
       <div className="mt-8">
-        <ArticleFeedback articleId={id} contact={<ContactBlock title="Wir helfen dir weiter" idSuffix="feedback" />} />
+        <ArticleFeedback articleId={id} slug={article.slug} contact={<ContactBlock title="Wir helfen dir weiter" idSuffix="feedback" />} />
       </div>
 
       {related.length > 0 && (

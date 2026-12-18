@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { AnimatePresence,  useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
+import { mess } from '@/lib/mess';
 import { CheckIcon, ThumbDownIcon, ThumbUpIcon } from './icons';
 
 type Vote = 'helpful' | 'not_helpful' | null;
@@ -14,7 +15,7 @@ function visitorHash(): string {
   return h.toString(36);
 }
 
-export default function ArticleFeedback({ articleId, contact }: { articleId: string; contact: ReactNode }) {
+export default function ArticleFeedback({ articleId, slug, contact }: { articleId: string; slug?: string; contact: ReactNode }) {
   const reduce = useReducedMotion();
   const [vote, setVote] = useState<Vote>(null);
   const [busy, setBusy] = useState(false);
@@ -33,6 +34,7 @@ export default function ArticleFeedback({ articleId, contact }: { articleId: str
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ helpful, visitorHash: visitorHash() }),
       });
+      if (res.ok) mess('Hilfe-Bewertung', { artikel: slug || articleId, hilfreich: helpful ? 'ja' : 'nein' });
       if (res.ok || res.status === 409) { setVote(v); localStorage.setItem(`feedback_${articleId}`, v); }
     } catch { /* still: Nutzer nicht stören */ } finally { setBusy(false); }
   };

@@ -16,7 +16,7 @@ export default function ContactBlock({ title = 'Nichts gefunden?', hint, idSuffi
       <h2 id={tid}>{title}</h2>
       <p>{hint ?? 'Wähle den schnellsten Weg – Mitarbeitende sind für Persönliches da.'}</p>
       <div className="lc-contact-ways">
-        <Link href="/chat" className="lc-way is-main">
+        <Link href="/chat" className="lc-way is-main" data-fi-event="Hilfe-Chat">
           <span className="lc-ic"><SparkIcon /></span>
           <span>KI-Assistent fragen<small>Sofort-Antwort, rund um die Uhr</small></span>
         </Link>

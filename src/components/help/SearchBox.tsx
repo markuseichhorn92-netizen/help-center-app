@@ -7,6 +7,7 @@ import * as m from 'motion/react-m';
 import { search, type SearchDoc } from '@/lib/help/search';
 import { ChevronIcon, DocIcon, PhoneIcon, SearchIcon, SparkIcon } from './icons';
 import { PHONE_DISPLAY, PHONE_HREF } from './ContactBlock';
+import { mess, suchBegriff } from '@/lib/mess';
 
 interface Props {
   docs: SearchDoc[];
@@ -24,6 +25,7 @@ export default function SearchBox({ docs, topIds, chips = [] }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const logged = useRef('');
+  const gemessen = useRef('');
 
   const hits = useMemo(() => (q.trim().length >= 2 ? search(docs, q) : []), [docs, q]);
   const top = useMemo(() => topIds.map((id) => docs.find((d) => d.id === id)).filter(Boolean) as SearchDoc[], [docs, topIds]);
@@ -64,7 +66,21 @@ export default function SearchBox({ docs, topIds, chips = [] }: Props) {
     return () => clearTimeout(t);
   }, [noHit, q]);
 
-  const go = (id: string) => { setOpen(false); router.push(`/artikel/${id}`); };
+  // Besucher-Messung (A-0451): eine Meldung pro abgeschlossener Suche (entprellt, gleicher Begriff nur einmal).
+  const messeSuche = (text: string, treffer: number) => {
+    const begriff = suchBegriff(text);
+    if (begriff.length < 2 || gemessen.current === begriff) return;
+    gemessen.current = begriff;
+    mess('Hilfe-Suche', { begriff, treffer });
+  };
+  const trefferZahl = hits.length;
+  useEffect(() => {
+    if (suchBegriff(q).length < 2) return;
+    const t = setTimeout(() => messeSuche(q, trefferZahl), 1500);
+    return () => clearTimeout(t);
+  }, [q, trefferZahl]);
+
+  const go = (id: string) => { messeSuche(q, hits.length); setOpen(false); router.push(`/artikel/${id}`); };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((a) => (a + 1) % Math.max(total, 1)); }

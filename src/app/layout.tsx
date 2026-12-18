@@ -11,6 +11,7 @@ import { PageTracker } from "@/components/PageTracker";
 import ChatWidgetLoader from "@/components/help/ChatWidgetLoader";
 import MotionProvider from "@/components/MotionProvider";
 import LookC from "@/components/help/LookC";
+import BesucherMessung from "@/components/BesucherMessung";
 
 const archivo = Archivo({ subsets: ["latin"], display: "swap", variable: "--font-archivo" });
 const plex = IBM_Plex_Mono({ subsets: ["latin"], display: "swap", weight: ["500"], variable: "--font-plex" });
@@ -71,6 +72,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </MotionProvider>
         <PageTracker />
         <ChatWidgetLoader />
+        {/* Besucher-Messung (A-0451), nicht auf /admin */}
+        <BesucherMessung />
       </body>
     </html>
   );
