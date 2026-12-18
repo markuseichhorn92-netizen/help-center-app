@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import "./look-c.css";
+import "./look-ruhig.css";
+import { HILFE_LOOK, LOOKS } from "@/lib/help/look";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import CookieBanner from "@/components/CookieBanner";
@@ -16,6 +18,10 @@ const plex = IBM_Plex_Mono({ subsets: ["latin"], display: "swap", weight: ["500"
 const outfit = Outfit({ subsets: ["latin"], display: "swap", weight: ["500", "600", "700", "800"], variable: "--font-outfit" });
 
 const SITE = "https://hilfe.fit-inn-trier.de";
+const VORSCHAU = HILFE_LOOK === "vorschau";
+const LOOK_ATTR = (LOOKS as readonly string[]).includes(HILFE_LOOK) ? HILFE_LOOK : undefined;
+// Nur Vorschau-Build: ?look=a|b|c|ist merken (Sitzung) und vor dem ersten Zeichnen setzen.
+const VORSCHAU_SKRIPT = `(function(){try{var q=new URLSearchParams(location.search).get('look');if(q){sessionStorage.setItem('hilfe-look',q);}var l=sessionStorage.getItem('hilfe-look')||'a';if(l!=='ist'){document.documentElement.setAttribute('data-look',l);}document.documentElement.setAttribute('data-vorschau',l);}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -37,8 +43,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="de" className={`${archivo.variable} ${plex.variable} ${outfit.variable}`} suppressHydrationWarning>
+    <html lang="de" className={`${archivo.variable} ${plex.variable} ${outfit.variable}`} data-look={LOOK_ATTR} suppressHydrationWarning>
       <head>
+        {VORSCHAU && <meta name="robots" content="noindex, nofollow" />}
+        {VORSCHAU && <script dangerouslySetInnerHTML={{ __html: VORSCHAU_SKRIPT }} />}
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('theme');var a=location.pathname.indexOf('/admin')===0;if(a&&(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))){document.documentElement.classList.add('dark');}}catch(e){}})();`,
@@ -46,6 +54,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="flex min-h-screen flex-col bg-surface font-sans text-ink antialiased dark:bg-[#07181d] dark:text-[#e8f1f3]">
+        {VORSCHAU && (
+          <nav className="lr-vorschau" aria-label="Vorschau: Look wählen">
+            <span>Vorschau – nicht live:</span>
+            <a href="?look=ist">Heute</a><a href="?look=a">A</a><a href="?look=b">B</a><a href="?look=c">C</a>
+          </nav>
+        )}
         <a href="#main" className="hc-skip">Zum Inhalt springen</a>
         <MotionProvider>
           <LookC>

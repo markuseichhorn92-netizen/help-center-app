@@ -1,0 +1,203 @@
+/* A-0439 Ruhigere Looks (Markus 18.12.2026: „sehr verspielt“). Gilt nur mit html[data-look="a|b|c"],
+   ohne Attribut bleibt Look C (look-c.css) unverändert. Nur Darstellung – Inhalte, Links, Markup gleich.
+   Gemeinsam: keine Leuchtkugeln/Glow, keine 3D-Hantel, kein Rasterboden, keine Hüpf-Effekte, kleinere Rundungen,
+   Linien statt großer Schatten, ruhigere Schriftstärken. Marke: Outfit, Petrol #0A4958, Türkis dunkel #0C6478.
+   Kontraste (AA): #14252D auf Weiß 15:1 · #475467 auf Weiß 7,7:1 · #0C6478 auf Weiß 6,8:1 · Weiß auf #0A4958 10:1
+   · #CFE5EA auf #0A4958 7,2:1. */
+
+/* ---------- Vorschau-Leiste (nur Vorschau-Build) ---------- */
+.lr-vorschau { position: sticky; top: 0; z-index: 70; display: flex; gap: 6px; align-items: center; justify-content: center; padding: 6px 12px; background: #14252D; color: #fff; font: 600 13px/1 var(--font-outfit), system-ui, sans-serif; }
+.lr-vorschau a { color: #fff; padding: 6px 10px; border-radius: 6px; text-decoration: none; border: 1px solid rgba(255, 255, 255, .3); }
+html[data-vorschau="ist"] .lr-vorschau a[href="?look=ist"], html[data-vorschau="a"] .lr-vorschau a[href="?look=a"],
+html[data-vorschau="b"] .lr-vorschau a[href="?look=b"], html[data-vorschau="c"] .lr-vorschau a[href="?look=c"] { background: #fff; color: #14252D; }
+html[data-vorschau] .lc-top { top: 38px; }
+
+/* ---------- Gemeinsame ruhige Basis ---------- */
+html[data-look] { --r: 12px; --r-s: 8px; --line-s: #CBD5D9; --soft: #F4F7F8; background: #fff; }
+html[data-look] body:has([data-theme="c"]) { background: #fff !important; font-weight: 400; --line: #E3E8EA; --card: none; }
+html[data-look] .lc h1, html[data-look] .lc h2, html[data-look] .lc h3 { letter-spacing: -.01em; }
+html[data-look] .lc :focus-visible { outline: 3px solid #0C6478; outline-offset: 2px; border-radius: 4px; }
+
+/* Deko weg */
+html[data-look] .lc-floor, html[data-look] .lc-glas, html[data-look] .lc-dot { display: none; }
+html[data-look] .hc-live { animation: none; }
+html[data-look] .fixed.bg-gold { background: #0C6478; height: 2px; }
+
+/* Kopf */
+html[data-look] .lc-top { background: rgba(255, 255, 255, .97); backdrop-filter: none; border-bottom: 1px solid var(--line); }
+html[data-look] .lc-logo { font-weight: 600; font-size: 16px; color: #475467; }
+html[data-look] .lc-logo span { padding-left: 12px; border-left: 1px solid var(--line); }
+html[data-look] .lc-pill { box-shadow: none; border: 1px solid var(--line); border-radius: var(--r-s); font-weight: 600; min-height: 40px; }
+html[data-look] .lc-pill:hover { translate: none; box-shadow: none; border-color: #0C6478; color: #0C6478; }
+html[data-look] .lc-status { font-weight: 600; color: #475467; }
+
+/* Hero */
+html[data-look] .lc-hero { padding: 36px 0 40px; }
+html[data-look] .lc-h1 { font-weight: 700; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; }
+html[data-look] .lc-em { color: inherit; }
+html[data-look] .lc-lead { font-size: 17px; margin: 12px 0 20px; }
+@media (min-width: 900px) {
+  html[data-look] .lc-hero { padding: 64px 0 56px; }
+  html[data-look] .lc-h1 { font-size: 48px; }
+}
+
+/* Suche */
+html[data-look] .lc-search { height: 56px; border-radius: var(--r-s); box-shadow: none; border: 1px solid var(--line-s); padding: 0 6px 0 16px; }
+html[data-look] .lc-search:focus-within { border-color: #0C6478; box-shadow: 0 0 0 3px rgba(12, 100, 120, .18); }
+html[data-look] .lc-search input { font-weight: 500; }
+html[data-look] .lc-search svg { color: #475467; font-size: 20px; }
+html[data-look] .lc-search-go { width: 44px; height: 44px; border-radius: 6px; background: #0A4958; box-shadow: none; position: relative; cursor: pointer; }
+html[data-look] .lc-search-go::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+html[data-look] .lc-search-go:hover { background: #06323C; }
+html[data-look] .lc-chips { gap: 8px; margin-top: 12px; }
+html[data-look] .lc-chip { min-height: 44px; padding: 0 14px; border-radius: var(--r-s); background: #fff; border: 1px solid var(--line); box-shadow: none; font-weight: 600; color: #0C6478; }
+html[data-look] .lc-chip:hover { translate: none; border-color: #0C6478; background: #fff; }
+html[data-look] .lc-chip:active { scale: none; }
+
+/* Abschnitte */
+html[data-look] .lc-section { padding: 28px 0; }
+html[data-look] .lc-h2 { font-weight: 700; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 14px; }
+@media (min-width: 900px) { html[data-look] .lc-h2 { font-size: 26px; } html[data-look] .lc-section { padding: 40px 0; } }
+
+/* Icons: klein, hell hinterlegt statt dunkler Leuchtkreis */
+html[data-look] .lc-ic { width: 32px; height: 32px; border-radius: var(--r-s); background: #EEF5F6; color: #0C6478; box-shadow: none; font-size: 16px; }
+
+/* Listen */
+html[data-look] .lc-rows { padding: 0 20px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: none; }
+html[data-look] .lc-row a { padding: 14px 0; min-height: 56px; }
+html[data-look] .lc-row strong { font-weight: 600; font-size: 17px; }
+html[data-look] .lc-row a:hover strong { color: #0C6478; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+html[data-look] .lc-row a:hover .lc-chev { translate: none; color: #0C6478; }
+
+/* Themen */
+html[data-look] .lc-cat { min-height: 0; padding: 18px; gap: 8px; border: 1px solid var(--line); border-radius: var(--r); box-shadow: none; }
+html[data-look] .lc-cat:hover { translate: none; box-shadow: none; border-color: #0C6478; }
+html[data-look] .lc-cat:active { scale: none; }
+html[data-look] .lc-cat strong { font-weight: 700; font-size: 18px; }
+html[data-look] .lc-cat .lc-n { font-weight: 600; color: #475467; }
+
+/* Apps */
+html[data-look] .lc-app { border: 1px solid var(--line); border-radius: var(--r); box-shadow: none; }
+html[data-look] .lc-app h3 { font-weight: 700; font-size: 19px; }
+html[data-look] .lc-app li::before { width: 6px; height: 6px; margin-top: 9px; background: #0C6478; }
+html[data-look] .lc-btn { min-height: 48px; border-radius: var(--r-s); padding: 10px 18px; font-weight: 600; font-size: 16px; box-shadow: none; justify-content: flex-start; align-self: flex-start; }
+html[data-look] .lc-btn:hover { translate: none; box-shadow: none; background: #06323C; }
+html[data-look] .lc-btn:active { scale: none; }
+html[data-look] .lc-btn small { display: inline; margin-left: 8px; font-size: 13px; opacity: .85; }
+
+/* Kontakt */
+html[data-look] .lc-contact { border: 1px solid var(--line); border-radius: var(--r); box-shadow: none; padding: 22px 20px; }
+html[data-look] .lc-contact h2 { font-weight: 700; font-size: 20px; line-height: 1.2; }
+html[data-look] .lc-contact > p { font-size: 15px; margin: 6px 0 16px; }
+html[data-look] .lc-contact-ways { gap: 8px; }
+html[data-look] .lc-way { min-height: 56px; border-radius: var(--r-s); background: #fff; border: 1px solid var(--line); font-weight: 600; font-size: 16px; }
+html[data-look] .lc-way:hover { translate: none; background: var(--soft); border-color: var(--line-s); }
+html[data-look] .lc-way .lc-ic { width: 32px; height: 32px; font-size: 16px; }
+html[data-look] .lc-way.is-main { background: #0A4958; border-color: #0A4958; }
+html[data-look] .lc-way.is-main:hover { background: #06323C; }
+html[data-look] .lc-way.is-main .lc-ic { background: rgba(255, 255, 255, .14); color: #fff; }
+html[data-look] .lc-way.is-wa { background: #fff; color: #14252D; border-color: var(--line); }
+html[data-look] .lc-way.is-wa small { color: #475467; }
+html[data-look] .lc-way.is-wa:hover { background: var(--soft); }
+html[data-look] .lc-way.is-wa .lc-ic { background: #E7F4EC; color: #0F7A40; }
+html[data-look] .lc-way:focus-visible { outline: 3px solid #0C6478; }
+
+/* Seitenkopf + Artikel */
+html[data-look] .lc-back { min-height: 44px; padding: 0; background: none; box-shadow: none; border-radius: 0; font-weight: 600; }
+html[data-look] .lc-back:hover { text-decoration: underline; text-underline-offset: 3px; }
+html[data-look] .lc-pagehead { padding: 16px 0 4px; }
+html[data-look] .lc-crumbs { margin-top: 6px; }
+html[data-look] .lc-title { font-weight: 700; font-size: 32px; line-height: 1.15; letter-spacing: -.02em; }
+@media (min-width: 900px) { html[data-look] .lc-title { font-size: 40px; } }
+html[data-look] .lc-cathead .lc-ic { width: 48px; height: 48px; font-size: 22px; box-shadow: none; }
+html[data-look] .lc-kurz { box-shadow: none; border-radius: var(--r-s); border: 0; border-left: 3px solid #0C6478; background: var(--soft); font-size: 17px; padding: 16px 18px; }
+html[data-look] .lc-kurz strong { color: #0A4958; }
+html[data-look] .lc-toc a { border-radius: var(--r-s); box-shadow: none; border: 1px solid var(--line); font-weight: 600; }
+html[data-look] .lc-step { box-shadow: none; border-radius: 0; background: none; padding: 20px 0 4px; border-top: 1px solid var(--line); }
+html[data-look] .lc-step h2 { font-weight: 700; font-size: 20px; gap: 12px; }
+html[data-look] .lc-num { width: 28px; height: 28px; font-size: 14px; background: #EEF5F6; color: #0A4958; box-shadow: none; }
+html[data-look] .lc-feedback { border: 1px solid var(--line); border-radius: var(--r); box-shadow: none; }
+html[data-look] .lc-feedback h2 { font-weight: 700; font-size: 18px; }
+html[data-look] .lc-vote { min-height: 44px; padding: 0 22px; border-radius: var(--r-s); background: #fff; border: 1px solid var(--line-s); font-weight: 600; font-size: 16px; }
+html[data-look] .lc-vote:hover { background: var(--soft); }
+html[data-look] .lc-vote:active { scale: none; }
+
+/* Fuß */
+html[data-look] .lc-foot { margin-top: 48px; }
+html[data-look] .lc-foot h2 { font-weight: 600; font-size: 13px; }
+
+/* Alte Hüllen */
+html[data-look] .lc .rounded-2xl.bg-white, html[data-look] .lc .rounded-3xl.bg-white { border: 1px solid var(--line); box-shadow: none; }
+html[data-look] .lc input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), html[data-look] .lc textarea, html[data-look] .lc select { border-radius: var(--r-s); }
+html[data-look] .lc button[type="submit"] { border-radius: var(--r-s); }
+
+/* ======================================================================
+   A „Klar“ – hell, Weiß + feine Linien, Kontaktkarte rechts, Fuß hell
+   ====================================================================== */
+html[data-look="a"] .lc-hero { border-bottom: 1px solid var(--line); }
+html[data-look="a"] .lc-foot { background: var(--soft); color: #14252D; border-top: 1px solid var(--line); }
+html[data-look="a"] .lc-foot a { color: #344054; }
+html[data-look="a"] .lc-foot a:hover { color: #0C6478; }
+html[data-look="a"] .lc-foot h2 { color: #475467; }
+html[data-look="a"] .lc-foot-bottom { border-top-color: var(--line); }
+html[data-look="a"] .lc-foot-bottom > div { color: #475467; }
+
+/* ======================================================================
+   B „Petrol-Kopf“ – Suchbereich als ruhige Petrol-Fläche, darunter hellgrau mit weißen Flächen
+   ====================================================================== */
+html[data-look="b"] body:has([data-theme="c"]) { background: #F5F7F8 !important; }
+html[data-look="b"] .lc-top { background: #0A4958; border-bottom-color: rgba(255, 255, 255, .12); }
+html[data-look="b"] .lc-logo { color: #fff; }
+html[data-look="b"] .lc-logo img { filter: brightness(0) invert(1); }
+html[data-look="b"] .lc-logo span { border-left-color: rgba(255, 255, 255, .3); }
+html[data-look="b"] .lc-pill { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .35); }
+html[data-look="b"] .lc-pill:hover { color: #fff; border-color: #fff; }
+html[data-look="b"] .lc-top :focus-visible, html[data-look="b"] .lc-hero > .lc-wrap > div:first-child :focus-visible { outline-color: #fff; }
+html[data-look="b"] .lc-status { color: #CFE5EA; }
+html[data-look="b"] .lc-hero { background: #0A4958; color: #fff; }
+html[data-look="b"] .lc-h1 { color: #fff; }
+html[data-look="b"] .lc-lead { color: #CFE5EA; }
+html[data-look="b"] .lc-search { border-color: transparent; }
+html[data-look="b"] .lc-search:focus-within { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .35); }
+html[data-look="b"] .lc-chip { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .35); }
+html[data-look="b"] .lc-chip:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
+html[data-look="b"] .lc-hero .lc-contact { border-color: transparent; }
+html[data-look="b"] .lc-rows, html[data-look="b"] .lc-cat, html[data-look="b"] .lc-app, html[data-look="b"] .lc-contact,
+html[data-look="b"] .lc-feedback { background: #fff; box-shadow: 0 1px 2px rgba(20, 37, 45, .05); }
+html[data-look="b"] .lc-kurz { background: #fff; border: 1px solid var(--line); border-left: 3px solid #0C6478; }
+html[data-look="b"] .lc-toc a { background: #fff; }
+html[data-look="b"] .lc-step { border-top-color: #DCE3E6; }
+
+/* ======================================================================
+   C „Liste“ – wie eine Doku: Listen mit Trennlinien statt Kästen, kompakter
+   ====================================================================== */
+html[data-look="c"] { --r: 8px; --r-s: 6px; }
+html[data-look="c"] .lc-hero { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+html[data-look="c"] .lc-h1 { font-size: 30px; }
+@media (min-width: 900px) { html[data-look="c"] .lc-h1 { font-size: 40px; } html[data-look="c"] .lc-section { padding: 32px 0; } }
+html[data-look="c"] .lc-h2, html[data-look="c"] .lc-section .lc-h2 { font-size: 15px; font-weight: 600; letter-spacing: .01em; color: #475467; padding-bottom: 10px; border-bottom: 1px solid #14252D; margin-bottom: 0; }
+html[data-look="c"] .lc-sub { margin: 10px 0 4px; }
+html[data-look="c"] .lc-rows { border: 0; border-radius: 0; padding: 0; }
+@media (min-width: 900px) {
+  html[data-look="c"] .lc-section[aria-labelledby="top-fragen"] .lc-rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  html[data-look="c"] .lc-section[aria-labelledby="top-fragen"] .lc-row:nth-child(2) { border-top: 0; }
+}
+html[data-look="c"] .lc-row .lc-ic { background: none; width: 20px; height: 20px; }
+html[data-look="c"] .lc-cats { grid-template-columns: 1fr; gap: 0; }
+html[data-look="c"] .lc-cat { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "ic t n" "ic d n"; column-gap: 14px; row-gap: 2px; align-items: center;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 14px 0; }
+html[data-look="c"] .lc-cat:hover { border-color: var(--line); }
+html[data-look="c"] .lc-cat:hover strong { color: #0C6478; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+html[data-look="c"] .lc-cat .lc-ic { grid-area: ic; }
+html[data-look="c"] .lc-cat strong { grid-area: t; font-size: 17px; font-weight: 600; }
+html[data-look="c"] .lc-cat .lc-d { grid-area: d; }
+html[data-look="c"] .lc-cat .lc-n { grid-area: n; margin: 0; }
+html[data-look="c"] .lc-apps { gap: 0; }
+@media (min-width: 760px) { html[data-look="c"] .lc-apps { column-gap: 40px; } }
+html[data-look="c"] .lc-app { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 18px 0; }
+html[data-look="c"] .lc-contact { border: 0; border-top: 1px solid #14252D; border-radius: 0; padding: 18px 0 0; }
+html[data-look="c"] .lc-hero .lc-contact { border: 1px solid var(--line); border-radius: var(--r); padding: 20px; }
+html[data-look="c"] .lc-feedback { background: var(--soft); border: 0; }
+html[data-look="c"] .lc-foot { background: #14252D; }
