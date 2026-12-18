@@ -155,6 +155,27 @@ export default function DatenschutzPage() {
               Sie können Ihre Cookie-Einstellungen jederzeit über das Cookie-Banner anpassen oder
               Cookies in Ihren Browsereinstellungen blockieren.
             </p>
+            <h3 className="font-semibold text-apple-gray-600 dark:text-dark-text mb-2 mt-4">Reichweitenmessung mit Umami (ohne Cookies)</h3>
+            <p className="text-apple-gray-500 dark:text-apple-gray-300 mb-3">
+              Um zu verstehen, wie unsere Webseiten genutzt werden, setzen wir das Open-Source-Werkzeug Umami ein, das wir
+              selbst auf unserem eigenen Server in Deutschland betreiben; es werden keine Daten an Dritte weitergegeben.
+              Erfasst werden die aufgerufene Seite (ohne persönliche Angaben in der Adresse), die verweisende Website (nur
+              Domain), Kampagnen-Kennzeichen (utm-Parameter), Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Sprache,
+              ungefähres Land/Region, Zeitpunkt und Verweildauer sowie anonyme Klick-Ereignisse (z. B. Suche ausgeführt,
+              Artikel geöffnet). Suchbegriffe werden ohne Ziffern und E-Mail-Adressen übertragen; Inhalte von Formularen
+              oder Nachrichten werden nicht erfasst.
+            </p>
+            <p className="text-apple-gray-500 dark:text-apple-gray-300 mb-3">
+              Es werden keine Cookies gesetzt und nichts in Ihrem Browser gespeichert. Ihre IP-Adresse wird nicht
+              gespeichert; sie wird nur im Moment des Aufrufs zusammen mit der Browser-Kennung und einem täglich wechselnden
+              Zufallswert zu einer Prüfsumme verrechnet, damit mehrere Aufrufe desselben Tages als ein Besuch zählen. Ein
+              Wiedererkennen über Tage oder Webseiten hinweg ist nicht möglich. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
+              DSGVO (berechtigtes Interesse an der statistischen Auswertung und Verbesserung unseres Angebots); § 25 Abs. 1
+              TDDDG ist nicht berührt, da nichts auf Ihrem Endgerät gespeichert oder daraus ausgelesen wird, was über die
+              für die Seitenanzeige ohnehin übertragenen Angaben hinausgeht. Die Auswertungsdaten werden nach 25 Monaten
+              gelöscht. Sendet Ihr Browser „Do Not Track“, findet keine Messung statt; widersprechen können Sie außerdem
+              jederzeit per E-Mail an info@fit-inn-trier.de.
+            </p>
           </div>
         </section>
 
