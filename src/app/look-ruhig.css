@@ -32,6 +32,7 @@ html[data-look] .lc-pill:hover { translate: none; box-shadow: none; border-color
 html[data-look] .lc-status { font-weight: 600; color: #475467; }
 
 /* Hero */
+html[data-look] .lc-hero-grid > * { min-width: 0; }   /* Suchfeld ragte am Handy über den Rand */
 html[data-look] .lc-hero { padding: 36px 0 40px; }
 html[data-look] .lc-h1 { font-weight: 700; font-size: 34px; line-height: 1.12; letter-spacing: -.02em; }
 html[data-look] .lc-em { color: inherit; }
