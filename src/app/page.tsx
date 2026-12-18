@@ -12,7 +12,7 @@ export const revalidate = 60;
 const APP_FITINN = 'https://angebot.fit-inn-trier.de/app/fitinn';
 const APP_TECHNOGYM = 'https://angebot.fit-inn-trier.de/app/technogym';
 const FITINN_APP_POINTS = ['Mitgliedschaft verwalten und pausieren', 'Check-in und Check-out', 'Punkte sammeln, Prämien und Partner-Gutscheine', 'Termine buchen, Auslastung sehen'];
-const TECHNOGYM_APP_POINTS = ['Dein Trainingsplan', 'Dein Training', 'Anmeldung an den Geräten'];
+const TECHNOGYM_APP_POINTS = ['Dein Trainingsplan', 'Deine Messwerte', 'Dein Training', 'Anmeldung an den Geräten'];
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 

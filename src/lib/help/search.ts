@@ -29,6 +29,7 @@ const SYN: string[][] = [
   ['newsletter', 'mail', 'abmelden', 'abbestellen', 'werbung'],
   ['regeln', 'hausordnung', 'verhalten', 'ordnung'],
   ['kurs', 'kurse', 'gruppenkurs', 'yoga'],
+  ['messwerte', 'werte', 'korperanalyse', 'inbody', 'korperfett', 'muskelmasse', 'trainingsplan', 'fortschritt'],
   ['analyse', 'stoffwechsel', 'ernahrung', 'coaching', 'uvida'],
 ];
 

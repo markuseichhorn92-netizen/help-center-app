@@ -117,6 +117,9 @@ A: Ab 14 Jahren mit Einverständnis der Eltern, ab 16 selbstständig.
 F: Wann habt ihr offen?
 A: Mo-Fr 09:30-13:00 und 15:00-21:30, Sa 13:00-18:00, So 09:00-15:00. ACHTUNG: Mittagspause Mo-Fr!
 
+F: Wo sehe ich meine Messwerte (z. B. Körperanalyse) und meinen Trainingsplan?
+A: In der Technogym-App – nicht in der Fit-Inn-App. Oder Lena fragen: Sie nennt einem Mitglied seine Werte, nachdem sie es erkannt und das Mitglied bestätigt hat (Körper-/Gesundheitswerte nur mit Gesundheits-Einwilligung).
+
 F: Wo seid ihr?
 A: Auf Hirtenberg 8, 54296 Trier (Stadtteil Feyen)
 
